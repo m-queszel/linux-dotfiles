@@ -206,7 +206,16 @@ local function ensure(app, after)
         after()
         return
     end
-    if not os.execute("command -v " .. M.apps[app] .. " >/dev/null 2>&1") then
+    local found = false
+    for dir in (os.getenv("PATH") or ""):gmatch("[^:]+") do
+        local f = io.open(dir .. "/" .. M.apps[app])
+        if f then
+            f:close()
+            found = true
+            break
+        end
+    end
+    if not found then
         hl.notification.create({
             text = M.apps[app] .. " is not installed (see the README's Media drawer section)",
             timeout = 4000,

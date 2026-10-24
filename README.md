@@ -49,9 +49,10 @@ quota. Give it your own (free, 3 minutes):
    `printf '%s\n' YOUR_CLIENT_ID > ~/.config/spotify-player/client_id && chmod 600 ~/.config/spotify-player/client_id`
 3. Quit Spotify with `q`, press SUPER+S and approve once more.
 
-**Discord**: SUPER+D, pick the QR tab and scan it with the Discord phone app. It needs a system
-keyring (KWallet or `gnome-keyring`) to store the login. Third-party clients break Discord's terms
-of service, so there is a small risk of an account ban.
+**Discord**: SUPER+D, pick the QR tab and scan it with the Discord phone app. To stay logged in
+across restarts it needs a running keyring: `sudo pacman -S gnome-keyring`, then log out and back in
+once (login managers such as ly unlock it with your password). Third-party clients break Discord's
+terms of service, so there is a small risk of an account ban.
 
 **Logins stay on your machine.** Nothing here stores a credential in the repo: Spotify keeps its tokens
 in `~/.cache/spotify-player/`, Discord keeps its token in your keyring, and the Spotify Client ID file
