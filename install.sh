@@ -3,10 +3,30 @@ set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")"
 
-command -v stow >/dev/null || { echo "stow is not installed: sudo pacman -S stow" >&2; exit 1; }
+mapfile -t packages < <(grep -vE '^\s*(#|$)' packages.txt)
+sudo pacman -Syu --needed --noconfirm "${packages[@]}"
+# shortcut: nvidia-open needs an RTX 20 / GTX 16 or newer card; older cards need a legacy driver from the AUR by hand
+grep -qs 0x10de /sys/bus/pci/devices/*/vendor && sudo pacman -S --needed --noconfirm nvidia-open libva-nvidia-driver
+
+if ! pacman -Q discordo &>/dev/null; then
+    (cd discordo && BUILDDIR=~/.cache/makepkg/build SRCDEST=~/.cache/makepkg/src PKGDEST=~/.cache/makepkg/pkg \
+        makepkg -sirc --noconfirm)
+fi
+
+sudo systemctl enable NetworkManager.service
+if ! systemctl is-enabled -q ly@tty1.service; then
+    sudo systemctl disable getty@tty1.service
+    sudo systemctl enable ly@tty1.service
+fi
+[[ $(getent passwd "$USER" | cut -d: -f7) == */zsh ]] || chsh -s /usr/bin/zsh
+mkdir -p ~/Pictures/Wallpapers
 
 git config core.hooksPath .githooks
 
+# A fresh account starts with /etc/skel copies, which would block stow
+for f in .bashrc .bash_profile; do
+    cmp -s ~/$f /etc/skel/$f && rm ~/$f
+done
 ./link
 echo "Linked: $(find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' ! -name graphify-out -printf '%f ')"
 
@@ -74,3 +94,5 @@ services=(awww-daemon quickshell hyprpolkitagent cliphist hypridle)
 systemctl --user daemon-reload
 systemctl --user enable --now "${services[@]/%/.service}" ||
     echo "Could not start all services; inside a Hyprland session run: systemctl --user enable --now ${services[*]}" >&2
+
+echo "Done. Reboot, then log in through ly and press SUPER+W to pick a wallpaper."

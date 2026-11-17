@@ -1,0 +1,95 @@
+# Official-repo packages install.sh installs (pacman --needed). One per line, # starts a comment.
+# Base system, bootloader, kernel and GPU drivers come from the Arch install itself.
+
+# Session
+hyprland
+uwsm
+ly
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+hyprpolkitagent
+gnome-keyring
+qt5-wayland
+qt6-wayland
+xdg-utils
+
+# Desktop
+quickshell
+awww
+matugen
+imagemagick
+rofi
+hyprlock
+hypridle
+cliphist
+wl-clipboard
+libnotify
+grim
+slurp
+gpu-screen-recorder
+cava
+playerctl
+jq
+python
+
+# Audio and network
+pipewire-pulse
+wireplumber
+networkmanager
+network-manager-applet
+
+# Apps
+kitty
+thunar
+gvfs
+firefox
+spotify-player
+neovim
+lazygit
+tmux
+htop
+
+# Shell
+zsh
+zsh-autosuggestions
+zsh-completions
+zsh-syntax-highlighting
+starship
+fd
+ripgrep
+less
+unzip
+wget
+curl
+
+# Look
+adw-gtk-theme
+qt6ct
+papirus-icon-theme
+capitaine-cursors
+ttf-nunito
+ttf-0xproto-nerd
+ttf-nerd-fonts-symbols-mono
+noto-fonts
+noto-fonts-cjk
+noto-fonts-emoji
+
+# Dotfiles tooling
+git
+stow
+base-devel
+stylua
+shellcheck
+lua-language-server
+qt6-declarative
+
+# Neovim formatters, language servers (Mason needs npm) and other dev tools
+nodejs
+npm
+prettier
+python-black
+python-isort
+tree-sitter-cli
+rust
+jdk21-openjdk
+webkit2gtk-4.1

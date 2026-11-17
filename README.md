@@ -15,29 +15,22 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/).
 
 ## Install
 
-```bash
-sudo pacman -S --needed git stow hyprland uwsm kitty rofi quickshell awww matugen \
-  imagemagick hyprlock hypridle hyprpolkitagent cliphist wl-clipboard libnotify \
-  zsh zsh-autosuggestions zsh-syntax-highlighting starship python \
-  ttf-nunito ttf-0xproto-nerd papirus-icon-theme capitaine-cursors \
-  adw-gtk-theme qt6ct xdg-desktop-portal-gtk wireplumber playerctl
-git clone git@github.com:m-queszel/linux-dotfiles.git ~/dotfiles
-cd ~/dotfiles && ./install.sh   # link, seed colors, enable user services
-chsh -s /usr/bin/zsh            # then log out and back in
-```
-
-Then pick a wallpaper: put images in `~/Pictures/Wallpapers` and press SUPER+W.
-
-## Media drawer (optional)
-
-Spotify and Discord run as terminal apps in a drawer on the right screen edge. Skip this section
-if you don't want them; SUPER+S and SUPER+D then just show a short notice.
+On a fresh Arch install (with a user that has sudo):
 
 ```bash
-sudo pacman -S --needed spotify-player jq base-devel git
-cd ~/dotfiles/discordo && BUILDDIR=~/.cache/makepkg/build SRCDEST=~/.cache/makepkg/src \
-  PKGDEST=~/.cache/makepkg/pkg makepkg -sirc   # builds discordo from a pinned, reviewed commit
+sudo pacman -S --needed git
+git clone https://github.com/m-queszel/linux-dotfiles.git ~/dotfiles
+~/dotfiles/install.sh   # packages, NVIDIA driver, discordo, ly, zsh, links, colors, services
+reboot
 ```
+
+`install.sh` is safe to re-run. Packages live in `packages.txt`; add new ones there.
+After rebooting, log in through ly, put images in `~/Pictures/Wallpapers` and press SUPER+W.
+
+## Media drawer
+
+Spotify and Discord run as terminal apps in a drawer on the right screen edge. `install.sh` installs
+spotify-player and builds discordo from a pinned, reviewed commit (`discordo/PKGBUILD`).
 
 **Spotify** needs Premium. The first SUPER+S opens your browser once to approve the login.
 Playlists can hang on "Loading" because the built-in app ID is shared by every user and runs out of
@@ -50,8 +43,7 @@ quota. Give it your own (free, 3 minutes):
 3. Quit Spotify with `q`, press SUPER+S and approve once more.
 
 **Discord**: SUPER+D, pick the QR tab and scan it with the Discord phone app. To stay logged in
-across restarts it needs a running keyring: `sudo pacman -S gnome-keyring`, then log out and back in
-once (login managers such as ly unlock it with your password). Third-party clients break Discord's
+across restarts it uses gnome-keyring, which ly unlocks with your login password. Third-party clients break Discord's
 terms of service, so there is a small risk of an account ban.
 
 **Logins stay on your machine.** Nothing here stores a credential in the repo: Spotify keeps its tokens
