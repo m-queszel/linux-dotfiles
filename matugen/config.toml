@@ -14,7 +14,7 @@ input_path = "~/.config/matugen/templates/hyprland-colors.lua.tmpl"
 output_path = "~/.local/state/theme/staged/hyprland-colors.lua"
 
 [templates.quickshell]
-input_path = "~/.config/matugen/templates/quickshell-colors.json"
+input_path = "~/.config/matugen/templates/colors.json"
 output_path = "~/.local/state/theme/staged/colors.json"
 
 [templates.rofi]

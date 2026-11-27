@@ -3,6 +3,12 @@ set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")"
 
+shared=$HOME/dotfiles
+[[ -x $shared/install ]] || {
+    echo "Clone the shared dotfiles to $shared first: kitty, zsh, tmux, nvim and Claude live there" >&2
+    exit 1
+}
+
 mapfile -t packages < <(grep -vE '^\s*(#|$)' packages.txt)
 sudo pacman -Syu --needed --noconfirm "${packages[@]}"
 # shortcut: nvidia-open needs an RTX 20 / GTX 16 or newer card; older cards need a legacy driver from the AUR by hand
@@ -27,6 +33,7 @@ git config core.hooksPath .githooks
 for f in .bashrc .bash_profile; do
     cmp -s ~/$f /etc/skel/$f && rm ~/$f
 done
+"$shared/install"
 ./link
 echo "Linked: $(find . -mindepth 1 -maxdepth 1 -type d ! -name '.*' ! -name graphify-out -printf '%f ')"
 

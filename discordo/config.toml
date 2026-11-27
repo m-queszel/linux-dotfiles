@@ -1,3 +1,6 @@
+[notifications]
+enabled = false
+
 [ui.border]
 normal_set = "plain"
 active_set = "plain"

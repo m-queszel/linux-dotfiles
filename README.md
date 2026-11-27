@@ -8,7 +8,7 @@ Managed with [GNU Stow](https://www.gnu.org/software/stow/).
 | Compositor | Hyprland 0.56 (Lua config), uwsm session |
 | Shell UI | Quickshell: auto-hiding bar, notifications |
 | Launcher | rofi 2.0 |
-| Terminal | kitty, zsh, starship (colors from matugen), animated pixel prompt + starlit strip, armillary-sphere title screen with programming quotes (`quotes-update`); recolors live on wallpaper change (`pixel-art-refresh`); `ls` and completion colors from the theme (`ls-colors` template) |
+| Terminal | from the shared [dotfiles](https://github.com/m-queszel/dotfiles) repo: kitty, zsh, tmux, nvim, starship (colors from matugen), animated pixel prompt + starlit strip, armillary-sphere title screen with programming quotes (`quotes-update`); recolors live on wallpaper change (`pixel-art-refresh`); `ls` and completion colors from the theme (`ls-colors` template) |
 | Theming | matugen from the wallpaper (awww): Hyprland, apps, GTK, Qt, lock screen |
 | Lock / idle | hyprlock, hypridle (lock 15 min, screen off 16 min) |
 | Media drawer | Spotify (spotify-player) and Discord (discordo) in a glass drawer on the right edge (optional, see below) |
@@ -19,10 +19,14 @@ On a fresh Arch install (with a user that has sudo):
 
 ```bash
 sudo pacman -S --needed git
-git clone https://github.com/m-queszel/linux-dotfiles.git ~/dotfiles
-~/dotfiles/install.sh   # packages, NVIDIA driver, discordo, ly, zsh, links, colors, services
+git clone https://github.com/m-queszel/dotfiles.git ~/dotfiles
+git clone https://github.com/m-queszel/linux-dotfiles.git ~/linux-dotfiles
+~/linux-dotfiles/install.sh   # packages, NVIDIA driver, discordo, ly, zsh, links, colors, services
 reboot
 ```
+
+This repo holds the Linux desktop. The terminal side (kitty, zsh, tmux, nvim, Claude) lives in the
+cross-platform `dotfiles` repo, which `install.sh` sets up from `~/dotfiles`.
 
 `install.sh` is safe to re-run. Packages live in `packages.txt`; add new ones there.
 After rebooting, log in through ly, put images in `~/Pictures/Wallpapers` and press SUPER+W.
@@ -71,7 +75,7 @@ double-click a voice channel to join or leave it; `v`, Alt+V and Alt+D do the sa
 ## Layout
 
 Each top-level directory holds one app's files and is linked into place with GNU Stow by `./link`:
-`kitty/kitty.conf` → `~/.config/kitty/kitty.conf`. The exceptions are `home/` → `~` (`dot-` becomes `.`),
+`rofi/config.rasi` → `~/.config/rofi/config.rasi`. The exceptions are `home/` → `~` (`dot-` becomes `.`),
 `bin/` → `~/.local/bin`, `systemd/` → `~/.config/systemd/user` and `thunar/` → `~/.config/Thunar`.
 Files are linked one by one, so generated files never land in the repo.
 

@@ -31,6 +31,8 @@ cava
 playerctl
 jq
 python
+fzf
+rsync
 
 # Audio and network
 pipewire-pulse
